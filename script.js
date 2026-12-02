@@ -171,11 +171,35 @@ function celebrate(button) {
 
 celebrateButtons.forEach(button => button.addEventListener("click", () => celebrate(button)));
 
-if (newsSection && celebrateButtons.length && "IntersectionObserver" in window) {
-  const newsObserver = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    celebrate(celebrateButtons[0]);
-    newsObserver.disconnect();
-  }, { threshold: 0.4 });
-  newsObserver.observe(newsSection);
+// Scrollspy: highlight the sidebar link of the section currently being read.
+const navLinks = [...document.querySelectorAll(".section-nav a[href^='#']")];
+const spySections = navLinks
+  .map(link => document.getElementById(link.getAttribute("href").slice(1)))
+  .filter(Boolean);
+
+if (navLinks.length && spySections.length) {
+  let spyFrame = 0;
+  const updateActiveLink = () => {
+    spyFrame = 0;
+    const probe = Math.min(window.innerHeight * 0.3, 240);
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let active = spySections[0];
+    if (atBottom) {
+      active = spySections[spySections.length - 1];
+    } else {
+      for (const section of spySections) {
+        if (section.getBoundingClientRect().top <= probe) active = section;
+      }
+    }
+    navLinks.forEach(link => {
+      const isActive = link.getAttribute("href") === `#${active.id}`;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const requestUpdate = () => { if (!spyFrame) spyFrame = window.requestAnimationFrame(updateActiveLink); };
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  updateActiveLink();
 }

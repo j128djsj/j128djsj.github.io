@@ -39,6 +39,8 @@ python -m http.server 4173
 - `style.css`: colors, typography, spacing, responsive layout.
 - `script.js`: citation dialog, BibTeX, clipboard handling.
 - `assets/`: avatar and favicon.
+- `assets/fonts/`: self-hosted Inter and Source Serif 4 (Latin subset).
+- "Last updated" is stamped automatically from the latest commit date by `pages.yml`.
 
 ## Notes
 

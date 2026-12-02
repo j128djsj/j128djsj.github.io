@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f6f8">
-  <meta name="description" content="Chen Jiang is an undergraduate in Computer Science at Beijing Jiaotong University. Current research interests: agents for EDA and LLM reasoning. Previous work: speech and audio processing. Incoming Ph.D. student at USTC in 2027.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Chen Jiang is an undergraduate in Computer Science at Beijing Jiaotong University. Current research interests: LLM-based agents and diffusion language models. Previous work: speech and audio processing. Incoming Ph.D. student at USTC in 2027.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chen Jiang">
-  <meta property="og:description" content="Agents for electronic design automation and reasoning in large language models. Previous work in speech and audio processing.">
+  <meta property="og:description" content="LLM-based agents and diffusion language models. Previous work in speech and audio processing.">
   <meta property="og:url" content="https://j128djsj.github.io">
   <meta property="og:image" content="https://j128djsj.github.io/assets/avatar.jpg?v=20261026">
   <link rel="canonical" href="https://j128djsj.github.io/">
   <title>Chen Jiang</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261027-labels-1">
-  <script src="script.js?v=20261025-contact-icons-1" defer></script>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261202-refresh-1">
+  <script src="script.js?v=20261202-refresh-1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -31,7 +34,7 @@
           <span class="contact-label">Email</span>
         </a>
         <a href="https://orcid.org/0009-0002-0388-6719" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile" title="ORCID">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="12"/><g fill="#fff"><circle cx="6.8" cy="6.6" r="1"/><path d="M6 9h1.6v9H6zm4-3h3.4c4 0 6.1 2.3 6.1 6s-2.1 6-6.1 6H10zm1.7 1.5v9h1.5c3.1 0 4.6-1.6 4.6-4.5s-1.5-4.5-4.6-4.5z" fill-rule="evenodd"/></g></svg>
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="12"/><g style="fill: var(--surface)"><circle cx="6.8" cy="6.6" r="1"/><path d="M6 9h1.6v9H6zm4-3h3.4c4 0 6.1 2.3 6.1 6s-2.1 6-6.1 6H10zm1.7 1.5v9h1.5c3.1 0 4.6-1.6 4.6-4.5s-1.5-4.5-4.6-4.5z" fill-rule="evenodd"/></g></svg>
           <span class="contact-label">ORCID</span>
         </a>
         <a href="https://github.com/j128djsj" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
@@ -44,20 +47,20 @@
       <nav class="section-nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#news">News</a>
-        <a href="#publications">Publications</a>
         <a href="#research">Research Interests</a>
+        <a href="#publications">Publications</a>
         <a href="#education">Education</a>
       </nav>
 
-      <p class="updated">Last updated October 2026</p>
+      <p class="updated">Last updated <time id="last-updated" datetime="2026-12">December 2026</time></p>
     </aside>
 
     <main class="content">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <p class="lead">I am an undergraduate student in Computer Science at <a href="https://en.bjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Beijing Jiaotong University</a>.</p>
-        <p>My current research interests include agents for electronic design automation (EDA) and reasoning in large language models. My previous work focused on speech and audio processing.</p>
-        <p>In 2027, I will join the <a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology of China (USTC)</a> as a Ph.D. student in Computer Science, advised by <a href="https://dslx.ustc.edu.cn/?expertid=6570696&amp;menu=expert_paper" target="_blank" rel="noopener noreferrer">Prof. Lei He</a> (IEEE Fellow), who is also of the University of California, Los Angeles (UCLA).</p>
+        <p>My current research interests include LLM-based agents and diffusion language models. My previous work focused on speech and audio processing.</p>
+        <p>In 2027, I will join the <a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology of China (USTC)</a> as a Ph.D. student in Computer Science, advised by <a href="https://scholar.google.com/citations?user=n_N-PJkAAAAJ" target="_blank" rel="noopener noreferrer">Prof. Lei He</a> (IEEE Fellow), who is also of the University of California, Los Angeles (UCLA).</p>
       </section>
 
       <section id="news" aria-labelledby="news-title">
@@ -65,6 +68,15 @@
         <ul class="news-list">
           <li><span class="news-date">Jun 2026</span><span><button class="celebrate-button" type="button" aria-label="Celebrate the Interspeech paper acceptance" title="Celebrate!">🎉</button> One paper was accepted to <em>Interspeech</em> 2026 (Oral).</span></li>
           <li><span class="news-date">Feb 2026</span><span><button class="celebrate-button" type="button" aria-label="Celebrate the Digital Signal Processing paper acceptance" title="Celebrate!">🎉</button> One paper was accepted to <em>Digital Signal Processing</em>.</span></li>
+        </ul>
+      </section>
+
+      <section id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research Interests</h2>
+        <ul class="research-list">
+          <li class="is-current"><span>LLM-based agents</span><span class="research-date">2026 &ndash; Present</span></li>
+          <li class="is-current"><span>Diffusion language models</span><span class="research-date">2026 &ndash; Present</span></li>
+          <li><span>Speech processing, speech recognition &amp; audio signal processing</span><span class="research-date">2025 &ndash; 2026</span></li>
         </ul>
       </section>
 
@@ -76,7 +88,7 @@
         <article class="publication">
           <h3><a href="https://doi.org/10.1016/j.dsp.2026.105987" target="_blank" rel="noopener noreferrer">Lightweight speech enhancement with state-space model and depthwise separable convolution</a></h3>
           <p class="authors"><strong>Chen Jiang</strong><sup>*</sup>, Dai Gao<sup>*</sup>, Sirui Wang, Chengxuan Zou, Jie Liu</p>
-          <p class="venue"><em>Digital Signal Processing</em> 174, 2026</p>
+          <p class="venue"><span><em>Digital Signal Processing</em> 174, 2026</span><span class="tag tag-type">Journal</span></p>
           <p class="paper-links">
             <a href="https://doi.org/10.1016/j.dsp.2026.105987" target="_blank" rel="noopener noreferrer">Paper</a>
             <button type="button" data-citation="enhancement">BibTeX</button>
@@ -88,7 +100,7 @@
         <article class="publication">
           <h3><a href="https://www.isca-archive.org/interspeech_2026/gao26_interspeech.html" target="_blank" rel="noopener noreferrer">NoiseLoRA-SV: Hierarchical Noise-Conditioned Adaptation with Embedding Distillation for Robust Speaker Verification</a></h3>
           <p class="authors">Dai Gao<sup>*</sup>, <strong>Chen Jiang</strong><sup>*</sup>, Sizhe Liu, Peng Zhang</p>
-          <p class="venue"><span><em>Interspeech</em> 2026 (Oral)</span><span class="tag tag-plain">CCF B</span></p>
+          <p class="venue"><span><em>Interspeech</em> 2026</span><span class="tag tag-highlight">Oral</span><span class="tag tag-rank">CCF B</span></p>
           <p class="paper-links">
             <a href="https://www.isca-archive.org/interspeech_2026/gao26_interspeech.html" target="_blank" rel="noopener noreferrer">Paper</a>
             <button type="button" data-citation="noiselora">BibTeX</button>
@@ -96,15 +108,6 @@
         </article>
 
         <p class="publication-note"><sup>*</sup> Equal contribution.</p>
-      </section>
-
-      <section id="research" aria-labelledby="research-title">
-        <h2 id="research-title">Research Interests</h2>
-        <ul class="research-list">
-          <li><span>Agents for electronic design automation</span><span class="research-date">2026 &ndash; Present</span></li>
-          <li><span>Reasoning in large language models</span><span class="research-date">2026 &ndash; Present</span></li>
-          <li><span>Speech processing, speech recognition &amp; audio signal processing</span><span class="research-date">2025 &ndash; 2026</span></li>
-        </ul>
       </section>
 
       <section id="education" aria-labelledby="education-title">

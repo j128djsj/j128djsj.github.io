@@ -24,6 +24,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Stamp "Last updated" with the latest commit date
+        run: |
+          iso=$(git log -1 --format=%cd --date=format:%Y-%m)
+          human=$(LC_ALL=C git log -1 --format=%cd --date=format:'%B %Y')
+          sed -i -E "s|<time id=\"last-updated\" datetime=\"[^\"]*\">[^<]*</time>|<time id=\"last-updated\" datetime=\"$iso\">$human</time>|" index.html
+          grep -o '<time id="last-updated"[^<]*</time>' index.html
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

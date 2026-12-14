@@ -42,10 +42,8 @@ body .mountain-stage .mountain-img {object-position:50% 53%;opacity:1}
 body .mountain-stage::before {
   background:linear-gradient(var(--page),transparent 27%),linear-gradient(transparent 10%,rgba(5,13,25,.24) 37%,rgba(4,12,20,.57) 68%,rgba(3,9,17,.75));
 }
-body .mountain-content h2 {font:600 56px/1.1 var(--site-font)}
-@media (max-width:700px) {
+@media (max-width:759px) {
   body .portrait-dock {margin:10px auto 5px}
-  body .mountain-content h2 {font-size:36px}
 }
 #academic-content #news .news-entry {
   grid-template-columns: 88px minmax(0, 1fr) auto;

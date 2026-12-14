@@ -938,17 +938,6 @@ span.highlight {
   text-align: center;
 }
 
-.mountain-content h2 {
-  margin: 0 0 12px;
-  color: #fff;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 66px;
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing:0;
-  text-shadow: 0 2px 14px rgba(20,40,70,0.35), 0 1px 2px rgba(20,40,70,0.2);
-}
-
 .mountain-footnote {
   max-width: 620px;
   margin: 16px auto 0;
@@ -1051,7 +1040,4 @@ span.highlight {
     padding: 58px 18px 66px;
   }
 
-  .mountain-content h2 {
-    font-size: 34px;
-  }
 }

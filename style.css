@@ -38,9 +38,35 @@ body .portrait-dock a:first-child::after {left:calc(50% + 45px)}
 #publications .publication-authors-shell:not(.expanded) .publication-authors {display:block;white-space:normal;overflow:visible;width:auto}
 #publications .publication-authors-shell {padding:0}
 #publications .publication-authors-shell::after {display:none}
-body .mountain-stage .mountain-img {object-position:50% 53%;opacity:1}
-body .mountain-stage::before {
-  background:linear-gradient(var(--page),transparent 27%),linear-gradient(transparent 10%,rgba(5,13,25,.24) 37%,rgba(4,12,20,.57) 68%,rgba(3,9,17,.75));
+.site-footer {
+  position:relative;
+  margin-inline:calc(-1 * var(--edge));
+  background:#0c0e1d;
+  text-align:center;
+}
+.footer-photo {
+  display:block;
+  width:100%;
+  height:auto;
+  margin:auto;
+}
+.site-footer .footer-credit {
+  display:grid;
+  gap:5px;
+  margin:0;
+  padding:22px 12px 28px;
+  color:#fff;
+  font:400 13px/1.5 var(--site-font);
+}
+@media (min-width:1280px) {
+  .footer-photo {width:69.6875%;max-width:1600px}
+  .site-footer .footer-credit {
+    position:absolute;
+    right:0;
+    bottom:80px;
+    width:20%;
+    padding:0;
+  }
 }
 @media (max-width:759px) {
   body .portrait-dock {margin:10px auto 5px}

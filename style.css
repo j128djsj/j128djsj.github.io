@@ -39,34 +39,33 @@ body .portrait-dock a:first-child::after {left:calc(50% + 45px)}
 #publications .publication-authors-shell {padding:0}
 #publications .publication-authors-shell::after {display:none}
 .site-footer {
-  position:relative;
-  margin-inline:calc(-1 * var(--edge));
-  background:#0c0e1d;
+  max-width:800px;
+  margin:0 auto;
   text-align:center;
 }
 .footer-photo {
   display:block;
   width:100%;
   height:auto;
-  margin:auto;
+  border-radius:14px;
+  filter:saturate(.74);
 }
 .site-footer .footer-credit {
-  display:grid;
-  gap:5px;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 16px;
   margin:0;
-  padding:22px 12px 28px;
-  color:#fff;
+  padding:16px 0 32px;
+  color:var(--muted);
   font:400 13px/1.5 var(--site-font);
 }
-@media (min-width:1280px) {
-  .footer-photo {width:69.6875%;max-width:1600px}
-  .site-footer .footer-credit {
-    position:absolute;
-    right:0;
-    bottom:80px;
-    width:20%;
-    padding:0;
-  }
+@media (max-width:440px) {
+  .footer-photo {border-radius:9px}
+  .site-footer .footer-credit {flex-direction:column;align-items:center;padding:12px 0}
+}
+@media (min-width:760px) and (max-width:970px) {
+  .site-footer .footer-credit {padding-right:60px}
 }
 @media (max-width:759px) {
   body .portrait-dock {margin:10px auto 5px}

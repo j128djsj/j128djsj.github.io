@@ -67,38 +67,120 @@ copyButton.addEventListener("click", async () => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// The email icon copies the address instead of relying on a mailto: handler, which silently
-// does nothing on machines without a default mail app.
-const copyLink = document.querySelector("[data-copy]");
-if (copyLink) {
-  const emailLabel = copyLink.getAttribute("aria-label");
-  const emailTitle = copyLink.title;
-  const contactStatus = document.getElementById("contact-status");
-  let copyResetTimeout;
-  copyLink.addEventListener("click", async event => {
-    event.preventDefault();
-    const value = copyLink.dataset.copy;
-    try {
-      await navigator.clipboard.writeText(value);
-      window.clearTimeout(copyResetTimeout);
-      copyLink.classList.add("is-copied");
-      copyLink.setAttribute("aria-label", "Email address copied to clipboard");
-      copyLink.title = "Email copied!";
-      contactStatus.textContent = "Email address copied to clipboard.";
-      copyResetTimeout = window.setTimeout(() => {
-        copyLink.classList.remove("is-copied");
-        copyLink.setAttribute("aria-label", emailLabel);
-        copyLink.title = emailTitle;
-        contactStatus.textContent = "";
-      }, 1600);
-    } catch {
-      // Fall back to the email handler when clipboard access is unavailable.
-      window.location.href = copyLink.href;
-    }
-  });
-}
+// Publication filter and archive adapted from w-r-s/w-r-s.github.io.
+    (() => {
+      const list = document.querySelector('#news > .updates');
+      const archive = document.getElementById('news-archive');
+      const fullList = archive.querySelector('.updates');
+      const month = item => item.querySelector('time')?.dateTime || '';
+      const entries = Array.from(list.children).sort((a, b) => month(b).localeCompare(month(a)));
+      list.replaceChildren(...entries);
+      document.getElementById('all-news').addEventListener('click', () => {
+        fullList.replaceChildren(...entries.map(item => {
+          const clone = item.cloneNode(true);
+          clone.querySelector('.celebrate-button')?.remove();
+          return clone;
+        }));
+        archive.showModal();
+        fullList.scrollTop = 0;
+      });
+      archive.querySelector('button').addEventListener('click', () => archive.close());
+      archive.addEventListener('click', event => {
+        if (event.target === archive) archive.close();
+      });
+    })();
+document.addEventListener('DOMContentLoaded', function() {
+  const rows = Array.from(document.querySelectorAll('tr[data-tags]'));
+  const filter = document.getElementById('tagFilter');
+  const toggleRow = document.getElementById('publicationToggleRow');
+  const toggle = document.getElementById('publicationToggle');
+  const maxVisible = 5;
+  let activeTag = 'all';
+  let expanded = false;
 
-// Keep the celebration local to News and remove every particle after its short animation.
+  document.querySelectorAll('.tag-btn').forEach(function(btn) {
+    const tag = btn.dataset.tag;
+    const count = tag === 'all' ? rows.length : rows.filter(function(row) {
+      return row.dataset.tags.split(',').includes(tag);
+    }).length;
+    btn.insertAdjacentHTML('beforeend', '<span class="tag-count">' + count + '</span>');
+  });
+
+  function updatePublications() {
+    const matchingRows = rows.filter(function(row) {
+      return activeTag === 'all' || row.dataset.tags.split(',').includes(activeTag);
+    });
+
+    rows.forEach(function(row) {
+      row.style.display = 'none';
+    });
+    matchingRows.forEach(function(row, index) {
+      if (expanded || index < maxVisible) row.style.display = '';
+    });
+
+    const hasMore = matchingRows.length > maxVisible;
+    toggleRow.style.display = hasMore ? '' : 'none';
+    toggle.textContent = expanded
+      ? 'Show fewer publications'
+      : 'Show ' + (matchingRows.length - maxVisible) + ' more publication' + (matchingRows.length - maxVisible === 1 ? '' : 's');
+    toggle.setAttribute('aria-expanded', String(expanded));
+    filter.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tag === activeTag)));
+    document.dispatchEvent(new Event('papers-changed'));
+  }
+
+  filter.addEventListener('click', function(e) {
+    const btn = e.target.closest('.tag-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tag-btn').forEach(function(item) {
+      item.classList.remove('active');
+    });
+    btn.classList.add('active');
+    activeTag = btn.dataset.tag;
+    expanded = false;
+    updatePublications();
+  });
+
+  toggle.addEventListener('click', function() {
+    expanded = !expanded;
+    updatePublications();
+  });
+
+  updatePublications();
+});
+document.querySelector("#news").addEventListener("click", event => {
+  if (!event.target.closest("a[href^='#']")) return;
+  document.getElementById("news-archive").close();
+  document.querySelector('[data-tag="all"]').click();
+});
+
+const topButton = document.getElementById("backToTop");
+topButton.addEventListener("click", () => window.scrollTo({top:0,behavior:reducedMotion.matches?"instant":"smooth"}));
+function syncTopButton() { topButton.classList.toggle("visible", window.scrollY > 300); }
+window.addEventListener("scroll", syncTopButton, {passive:true});
+syncTopButton();
+
+const toast = document.getElementById("toast");
+let toastTimer;
+async function copyProfile(text, message) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 1900);
+  } catch {
+    window.prompt("Copy text",text);
+  }
+}
+document.querySelector("#email-copy").addEventListener("click", event => {
+  event.preventDefault();
+  copyProfile(event.currentTarget.href.slice(7), "Email copied");
+});
+document.querySelector("#astronaut-btn").addEventListener("click", () => {
+  const intro = [...document.querySelectorAll(".biography p")].map(node => node.textContent.replace(/\s+/g," ").trim());
+  copyProfile(["Chen Jiang",...intro].join("\n\n"), "Biography copied");
+});
+
 const newsSection = document.getElementById("news");
 const celebrateButtons = [...document.querySelectorAll(".celebrate-button")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -127,20 +209,20 @@ function celebrate(button) {
   const origin = button.getBoundingClientRect();
   const x = origin.left + origin.width / 2 - bounds.left;
   const y = origin.top + origin.height / 2 - bounds.top;
-  const colors = ["#c58d35", "#41956c", "#e1b85e", "#78ad8b", "#d99073"];
+  const colors = ["#ffb627", "#368bfa", "#ff645b", "#16b995", "#a779f5"];
   const animations = [];
 
   for (let burst = 0; burst < 3; burst += 1) {
     for (let index = 0; index < 16; index += 1) {
       const particle = document.createElement("i");
       particle.className = "firework-particle";
-      particle.style.left = `${x + burst * 36}px`;
-      particle.style.top = `${y - 12 - burst * 7}px`;
+      particle.style.left = `${x - 14 - burst * 26}px`;
+      particle.style.top = `${y - 8 - burst * 10}px`;
       particle.style.setProperty("--spark-color", colors[(index + burst) % colors.length]);
       layer.append(particle);
 
       const angle = (index / 16) * Math.PI * 2;
-      const distance = 25 + Math.random() * 30;
+      const distance = 14 + Math.random() * 10 + burst * 5;
       const dx = Math.cos(angle) * distance;
       const dy = Math.sin(angle) * distance;
       const animation = particle.animate([
@@ -170,36 +252,3 @@ function celebrate(button) {
 }
 
 celebrateButtons.forEach(button => button.addEventListener("click", () => celebrate(button)));
-
-// Scrollspy: highlight the sidebar link of the section currently being read.
-const navLinks = [...document.querySelectorAll(".section-nav a[href^='#']")];
-const spySections = navLinks
-  .map(link => document.getElementById(link.getAttribute("href").slice(1)))
-  .filter(Boolean);
-
-if (navLinks.length && spySections.length) {
-  let spyFrame = 0;
-  const updateActiveLink = () => {
-    spyFrame = 0;
-    const probe = Math.min(window.innerHeight * 0.3, 240);
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    let active = spySections[0];
-    if (atBottom) {
-      active = spySections[spySections.length - 1];
-    } else {
-      for (const section of spySections) {
-        if (section.getBoundingClientRect().top <= probe) active = section;
-      }
-    }
-    navLinks.forEach(link => {
-      const isActive = link.getAttribute("href") === `#${active.id}`;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  };
-  const requestUpdate = () => { if (!spyFrame) spyFrame = window.requestAnimationFrame(updateActiveLink); };
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-  updateActiveLink();
-}

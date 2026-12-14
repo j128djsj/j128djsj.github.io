@@ -1,50 +1,17 @@
-# Chen Jiang — Academic Homepage
+# Chen Jiang | Academic Homepage
 
-Live site: **https://j128djsj.github.io/**
+Open `index.html` directly in a browser. The site is static, with relative asset paths and no build step. The included GitHub Pages workflow publishes the root directory on a push to `main` and sets the update date from the commit.
 
-Static site (plain HTML/CSS/JS, no build step, no dependencies). Every push to `main` republishes it
-in about 40 seconds.
+## Editing
 
-## How deployment works
+- Edit `index.html` for the profile, contact icons, news, papers, and education.
+- Update BibTeX entries in `script.js` when adding papers. Each citation key must match the corresponding button's `data-citation` value.
+- Use `style.css` for site-specific overrides. The base theme lives in `stylesheet.css` and `assets/academic-glass.css`.
 
-| Piece | Value |
-|---|---|
-| Repository | `j128djsj/j128djsj.github.io` |
-| Branch | `main` |
-| Hosting | GitHub Pages, source = **GitHub Actions** |
-| Workflow | `.github/workflows/pages.yml` (checkout → configure-pages → upload artifact → deploy) |
+## Credits
 
-To publish a change:
-
-```powershell
-git add -A
-git commit -m "update bio"
-git push
-```
-
-Then watch the **Actions** tab. No manual upload, no `dist/` folder — the repository root **is** the site.
-
-## Local preview
-
-Open `index.html` directly in a browser, or serve the folder:
-
-```powershell
-python -m http.server 4173
-# http://127.0.0.1:4173
-```
-
-## Edit
-
-- `index.html`: biography, research interests, publications, education, links.
-- `style.css`: colors, typography, spacing, responsive layout.
-- `script.js`: citation dialog, BibTeX, clipboard handling.
-- `assets/`: avatar and favicon.
-- `assets/fonts/`: self-hosted Inter and Source Serif 4 (Latin subset).
-- "Last updated" is stamped automatically from the latest commit date by `pages.yml`.
-
-## Notes
-
-- Canonical URL is `https://j128djsj.github.io/`; `og:url` and `og:image` point there too.
-- All asset paths are relative, so the site also works in a subdirectory or another host.
-- `.nojekyll` is kept so the files are served verbatim if branch-based deployment is ever used again.
-- The avatar was supplied by Chen Jiang.
+- Layout, navigation, theme, publication filters, figure viewer, footer, and ASCII ocean adapted from [Rongsheng Wang’s academic homepage](https://github.com/w-r-s/w-r-s.github.io).
+- [Mountain photograph on Unsplash](https://images.unsplash.com/photo-1519681393784-d120267933ba) saved locally as WebP. See the [Unsplash License](https://unsplash.com/license).
+- Figure 1 from [Jiang et al. (2026)](https://doi.org/10.1016/j.dsp.2026.105987), page 4, and Figure 1 from [Gao et al. (2026)](https://www.isca-archive.org/interspeech_2026/gao26_interspeech.html), page 415. Only cropped figures are included.
+- [Outfit font license](assets/fonts/Outfit-OFL.txt), [Lucide icon license](assets/Lucide-LICENSE.txt), [university emblems](assets/README.md).
+- Avatar and personal content from Chen Jiang’s existing homepage.

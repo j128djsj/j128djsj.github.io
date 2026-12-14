@@ -174,7 +174,7 @@ body .profile-meta a {font-size:13px;color:var(--secondary);overflow-wrap:anywhe
 #astronaut-btn:hover {color:var(--ink)}
 body .biography p {color:var(--secondary);font-size:16px;line-height:1.6;letter-spacing:0;margin:12px 0 0;animation:hero-arrive .65s .09s var(--ease) backwards}
 body .biography p+p {animation-delay:.18s}
-body .biography p:last-child {animation-delay:.26s}
+body .biography p:last-of-type {animation-delay:.26s}
 body .biography a {font:inherit}
 .biography p img {height:.94em;width:auto;vertical-align:-.12em}
 .biography a:has(> img),.biography .school-start {white-space:nowrap}
@@ -191,7 +191,7 @@ body .glass-monogram {background:none;border:none;box-shadow:none;color:var(--in
 }
 .glass-header {max-width:860px;top:16px}
 /* Shared frosted surface. Increase tint over white paper and bright snow. */
-.portrait-dock, .glass-nav, .theme-toggle, body .mountain-cta, #tagFilter {
+.portrait-dock, .glass-nav, .theme-toggle, #tagFilter {
   background:linear-gradient(125deg,#ffffff3b,#ffffff0d 55%,#ffffff26),var(--frost-tint,#1118203d);
   border:1px solid #ffffff70;
   box-shadow:inset 0 1px 1px #ffffff61,inset 0 -1px 2px #ffffff40,0 5px 14px #0002;
@@ -220,7 +220,7 @@ body .glass-nav a {color:#202c38}
 [data-theme="dark"] .glass-nav-indicator, [data-theme="dark"] #tagFilter .tag-btn.active {background:#ffffff24;box-shadow:inset 0 1px 1px #ffffff47,0 2px 4px #0002}
 [data-theme="dark"] .glass-nav a {color:#ebeff4}
 body .glass-nav a[aria-current] {font-weight:600}
-:is(.glass-nav,.theme-toggle,#tagFilter,.mountain-actions .mountain-cta,#backToTop)::after {
+:is(.glass-nav,.theme-toggle,#tagFilter,#backToTop)::after {
   content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;
   pointer-events:none;opacity:0;transition:opacity .2s;
   background:radial-gradient(85px circle at var(--shine-x,50%) var(--shine-y,50%),#fff 5%,#8fb5d4ab 42%,transparent 100%);
@@ -229,31 +229,11 @@ body .glass-nav a[aria-current] {font-weight:600}
   mask-composite:exclude;
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  :is(.glass-nav,.theme-toggle,#tagFilter,.mountain-actions .mountain-cta,#backToTop):hover::after {opacity:1}
+  :is(.glass-nav,.theme-toggle,#tagFilter,#backToTop):hover::after {opacity:1}
 }
-body .mountain-actions .mountain-cta {
-  position:relative;
-  box-shadow:inset 0 1px 1px #ffffff47,inset 0 -1px 1px #ffffff26,0 3px 8px #0001;
-  --frost-blur:3px;
-  background-image:linear-gradient(125deg,#ffffff17,transparent 55%,#ffffff0a);
-  --frost-tint:#08152738;
-  color:white;
-  text-shadow:0 1px 3px #0009,0 0 8px #12233866;
-  animation:none;
-  font-weight:600;
-  transition:transform .22s var(--ease),background-color .22s,border-color .22s;
-}
-body .mountain-actions .mountain-cta:is(:hover,:focus,:active) {
-  color:#fff;
-  background-color:#08152766;
-  border-color:#ffffffc9;
-  text-decoration:none;
-  transform:translateY(-2px);
-}
-body .mountain-actions .mountain-cta:active {transform:scale(.98)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   body .glass-nav,body .theme-toggle {background:var(--surface)}
-  body .mountain-cta,body .portrait-dock {background:#243246df}
+  body .portrait-dock {background:#243246df}
 }
 .glass-nav {padding:4px}
 .glass-nav-indicator {height:36px;top:4px}
@@ -264,7 +244,7 @@ body .mountain-footer {width:calc(100% + 2 * var(--edge));margin-inline:calc(-1 
   background:linear-gradient(var(--page),transparent 42%),
     linear-gradient(transparent 8%,rgba(5,15,30,.42) 40%,rgba(5,15,30,.59) 58%,rgba(5,15,30,.62) 100%);
 }
-.mountain-content :is(.mountain-sub,.mountain-footnote,.mountain-updated,.mountain-template a:is(:hover,:focus)) {color:white}
+.mountain-content :is(.mountain-footnote,.mountain-updated,.mountain-template a:is(:hover,:focus)) {color:white}
 .mountain-content a:focus-visible {outline:2px solid white;outline-offset:4px;box-shadow:0 0 0 5px #102237}
 .mountain-template a:hover {text-decoration-color:white}
 

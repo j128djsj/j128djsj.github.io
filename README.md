@@ -10,7 +10,7 @@ Open `index.html` directly in a browser. The site is static, with relative asset
 
 ## Credits
 
-- Layout, navigation, theme, publication filters, figure viewer, footer, and ASCII ocean adapted from [Rongsheng Wang’s academic homepage](https://github.com/w-r-s/w-r-s.github.io).
+- Layout, navigation, theme, publication filters, figure viewer, and footer adapted from [Rongsheng Wang’s academic homepage](https://github.com/w-r-s/w-r-s.github.io).
 - [Mountain photograph on Unsplash](https://images.unsplash.com/photo-1519681393784-d120267933ba) saved locally as WebP. See the [Unsplash License](https://unsplash.com/license).
 - Figure 1 from [Jiang et al. (2026)](https://doi.org/10.1016/j.dsp.2026.105987), page 4, and Figure 1 from [Gao et al. (2026)](https://www.isca-archive.org/interspeech_2026/gao26_interspeech.html), page 415. Only cropped figures are included.
 - [Outfit font license](assets/fonts/Outfit-OFL.txt), [Lucide icon license](assets/Lucide-LICENSE.txt), [university emblems](assets/README.md).

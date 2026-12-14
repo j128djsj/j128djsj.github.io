@@ -54,7 +54,11 @@
   }
   function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
   addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule);
+  addEventListener('resize', () => {
+    update();
+    // The navigation changes width abruptly at the compact layout breakpoint.
+    indicator.getAnimations().forEach(animation => animation.finish());
+  });
   document.addEventListener('papers-changed',schedule);
   links.forEach(link => link.addEventListener('click', () => select(link)));
   document.fonts.ready.then(update);

@@ -138,6 +138,10 @@ document.addEventListener('DOMContentLoaded', function() {
     activeTag = btn.dataset.tag;
     expanded = false;
     updatePublications();
+    const linkedRow = rows.find(row => row.id === location.hash.slice(1));
+    if (linkedRow?.style.display === 'none') {
+      history.replaceState(history.state, '', '#research-heading');
+    }
   });
 
   toggle.addEventListener('click', function() {
@@ -146,6 +150,12 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   updatePublications();
+  window.addEventListener('hashchange', () => {
+    const row = rows.find(item => item.id === location.hash.slice(1));
+    if (row?.style.display !== 'none') return;
+    filter.querySelector('[data-tag="all"]').click();
+    row.scrollIntoView();
+  });
 });
 document.querySelector("#news").addEventListener("click", event => {
   if (!event.target.closest("a[href^='#']")) return;
@@ -154,7 +164,10 @@ document.querySelector("#news").addEventListener("click", event => {
 });
 
 const topButton = document.getElementById("backToTop");
-topButton.addEventListener("click", () => window.scrollTo({top:0,behavior:reducedMotion.matches?"instant":"smooth"}));
+topButton.addEventListener("click", () => {
+  if (location.hash) history.replaceState(history.state, "", "#about");
+  window.scrollTo({top:0,behavior:reducedMotion.matches?"instant":"smooth"});
+});
 function syncTopButton() { topButton.classList.toggle("visible", window.scrollY > 300); }
 window.addEventListener("scroll", syncTopButton, {passive:true});
 syncTopButton();

@@ -17,15 +17,36 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stylesheet.css">
   <link rel="preload" as="image" href="assets/avatar.jpg">
-  <link rel="stylesheet" href="assets/academic-glass.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/academic-glass.css?v=20261214b">
+  <link rel="stylesheet" href="style.css?v=20261214b">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('cj-theme') || 'light'; } catch (_) {}
   </script>
 </head>
 <body>
-  <canvas id="whale-water" aria-hidden="true"></canvas>
-  <script defer src="assets/ascii-ocean.js"></script>
+  <div class="paper-flights" aria-hidden="true">
+    <svg class="flight-left" viewBox="0 0 240 260" fill="none" focusable="false">
+      <defs>
+        <g id="paper-plane" stroke-linejoin="round" stroke-width="1.35" stroke="currentColor">
+          <path d="M2 32 90 2 58 66 39 46 25 59 24 40Z" fill="var(--paper)"/>
+          <path d="M2 32 90 2 24 40Z" fill="var(--wing)"/>
+          <path d="M24 40 90 2 34 42 25 59Z" fill="var(--fold)"/>
+          <path d="M25 59 34 42 39 46Z" fill="currentColor"/>
+        </g>
+        <path id="glint" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8"/>
+      </defs>
+      <path class="flight-trail" d="M-4 231 C75 246 131 175 88 148 C54 127 32 175 74 177 C110 179 131 122 144 92"/>
+      <g transform="translate(123 22) rotate(-12 25 59)"><use class="glider" href="#paper-plane"/></g>
+      <use href="#glint" fill="var(--spark)" transform="translate(93 65)"/>
+      <use href="#glint" fill="currentColor" transform="translate(198 124) scale(.66)"/>
+    </svg>
+    <svg class="flight-right" viewBox="0 0 240 260" fill="none" focusable="false">
+      <path class="flight-trail" d="M245 218 C187 193 195 137 155 145 C122 152 152 206 185 164 C219 121 142 95 96 86"/>
+      <g transform="translate(105 32) scale(-.86 .86) rotate(14 25 59)"><use class="glider" href="#paper-plane"/></g>
+      <use href="#glint" fill="currentColor" transform="translate(140 36) scale(.64)"/>
+      <use href="#glint" fill="var(--spark)" transform="translate(88 149) scale(.9)"/>
+    </svg>
+  </div>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="glass-header">
     <a class="glass-monogram" href="#about" aria-label="Chen Jiang home"><canvas width="96" height="96" aria-hidden="true">CJ.</canvas></a>
@@ -60,9 +81,9 @@
       <h1 id="profile-name">Chen Jiang</h1>
       <button id="astronaut-btn" type="button" title="Copy biography" aria-label="Copy biography"><svg class="icon i-Copy" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
     </div>
-    <p>I’m a computer science undergraduate at <img src="assets/bjtu-emblem.png" alt=""> <a href="https://en.bjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Beijing Jiaotong University</a>.</p>
+    <p>I’m a computer science undergraduate at <a href="https://en.bjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img src="assets/bjtu-emblem.png" alt=""> Beijing Jiaotong University</a>.</p>
     <p>My research interests are <strong>LLM inference optimization</strong> and <strong>diffusion generative models</strong>. My earlier work focused on speech enhancement and speaker verification in noisy environments.</p>
-    <p>In 2027, I’ll join the <img src="assets/ustc-emblem.jpg" alt=""> <a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology of China (USTC)</a> as a Ph.D. student in computer science. My advisor will be <a href="https://scholar.google.com/citations?user=n_N-PJkAAAAJ" target="_blank" rel="noopener noreferrer">Prof. Lei He</a> (IEEE Fellow), who is also affiliated with UCLA.</p>
+    <p>In 2027, I’ll join the <a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="school-start"><img src="assets/ustc-emblem.jpg" alt=""> University</span> of Science and Technology of China (USTC)</a> as a Ph.D. student in computer science. My advisor will be <a href="https://scholar.google.com/citations?user=n_N-PJkAAAAJ" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Lei&nbsp;He</a> (IEEE Fellow), who is also affiliated with UCLA.</p>
   </div>
 </section>
   <main id="academic-content">
@@ -217,7 +238,7 @@
     <pre><code id="citation-text"></code></pre>
     <div class="dialog-actions"><span class="copy-status" role="status" aria-live="polite"></span><button type="button" id="copy-citation"><svg class="icon i-Copy" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy BibTeX</button></div>
   </dialog>
-  <script src="script.js"></script>
-  <script src="assets/academic-glass.js"></script>
+  <script src="script.js?v=20261214b"></script>
+  <script src="assets/academic-glass.js?v=20261214b"></script>
 </body>
 </html>
